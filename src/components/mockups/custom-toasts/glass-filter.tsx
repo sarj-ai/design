@@ -1,7 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { drawGlassMap } from "./draw-glass-map";
 
 const GLASS = {
@@ -13,33 +11,41 @@ const GLASS = {
   radius: 12,
 } as const;
 
+export function drawToastGlassMap({
+  width,
+  height,
+}: {
+  width: number;
+  height: number;
+}) {
+  if (!width || !height) return null;
+  return drawGlassMap(document.createElement("canvas"), {
+    size: 256,
+    halfWidth: width / 2,
+    halfHeight: height / 2,
+    radius: GLASS.radius,
+    depth: Math.min(GLASS.depth, Math.min(width, height) / 6),
+    specularRotation: 45,
+    glowStrength: 0.25,
+    glowSpread: 1,
+    glowExponent: 0.5,
+    edgeStrength: 1,
+    edgeWidth: 3,
+    edgeExponent: 1.5,
+  });
+}
+
 export function GlassFilter({
   id,
   width,
   height,
+  map,
 }: {
   id: string;
   width: number;
   height: number;
+  map: string | null;
 }) {
-  const map = useMemo(() => {
-    if (!width || !height) return null;
-    return drawGlassMap(document.createElement("canvas"), {
-      size: 256,
-      halfWidth: width / 2,
-      halfHeight: height / 2,
-      radius: GLASS.radius,
-      depth: Math.min(GLASS.depth, Math.min(width, height) / 6),
-      specularRotation: 45,
-      glowStrength: 0.25,
-      glowSpread: 1,
-      glowExponent: 0.5,
-      edgeStrength: 1,
-      edgeWidth: 3,
-      edgeExponent: 1.5,
-    });
-  }, [width, height]);
-
   const s = GLASS.displacement;
   const c = GLASS.chroma;
 
