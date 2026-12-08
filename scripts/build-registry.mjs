@@ -265,7 +265,29 @@ const designSystemItem = {
   ],
 };
 
-const items = [designSystemItem, ...componentItems, ...mockupItems];
+const skillItems = [
+  {
+    name: "skill-correct",
+    type: "registry:item",
+    title: "Correct",
+    description:
+      "The /correct skill: turns the mistakes agents keep repeating into rules the repo enforces.",
+    files: [
+      {
+        path: "registry/skill-correct/SKILL.md",
+        type: "registry:file",
+        target: "~/.claude/skills/correct/SKILL.md",
+      },
+    ],
+  },
+];
+
+const items = [
+  designSystemItem,
+  ...skillItems,
+  ...componentItems,
+  ...mockupItems,
+];
 
 // shadcn rewrites `@/` imports by basename, so two shipped files sharing one compile against the wrong file.
 function clashes(item) {

@@ -17,6 +17,19 @@
       ]
     },
     {
+      "name": "skill-correct",
+      "type": "registry:item",
+      "title": "Correct",
+      "description": "The /correct skill: turns the mistakes agents keep repeating into rules the repo enforces.",
+      "files": [
+        {
+          "path": "registry/skill-correct/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/correct/SKILL.md"
+        }
+      ]
+    },
+    {
       "name": "ds-colour",
       "type": "registry:block",
       "title": "Colour",

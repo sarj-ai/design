@@ -18,6 +18,7 @@ import { DOCS_SECTIONS } from "@/lib/design-system/data";
 import { docsHref } from "@/lib/design-system/nav";
 import { MOCKUPS } from "@/lib/site/mockups-data";
 import { REELS } from "@/lib/site/reels-data";
+import { SKILLS } from "@/lib/site/skills";
 import { cn } from "@/lib/utils";
 
 /* `COLLAPSED` matches `InputGroup`'s `h-8`. Width is animated on purpose:
@@ -46,6 +47,11 @@ const HAYSTACK: Hit[] = [
   })),
   ...REELS.map((entry) => ({
     group: "Reels showcase",
+    href: entry.href,
+    title: entry.title,
+  })),
+  ...SKILLS.map((entry) => ({
+    group: "Skills",
     href: entry.href,
     title: entry.title,
   })),
@@ -226,8 +232,8 @@ export function NavSearch() {
               }
               if (event.key === "Enter") {
                 event.preventDefault();
-                const hit = hits[active];
-                if (hit) go(hit);
+                const hit = hits.at(active);
+                if (hit !== undefined) go(hit);
               }
             }}
             placeholder="Search"

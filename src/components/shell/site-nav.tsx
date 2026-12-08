@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 export const SITE_PLACES = [
   { href: "/", label: "Mockups" },
   { href: "/reels", label: "Reels showcase" },
+  { href: "/skills", label: "Skills" },
   { href: DOCS_ROOT, label: "Design system" },
   { href: "/changelog", label: "Changelog" },
 ];
@@ -110,7 +111,7 @@ export function SiteNav({
 
           <div aria-hidden className="flex-1" />
 
-          {actions ? (
+          {actions !== undefined && actions !== null ? (
             <>
               <div className="flex shrink-0 items-center gap-1.5">
                 {actions}
