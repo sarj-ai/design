@@ -15,7 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 import { DismissGlyph } from "./dismiss-glyph";
-import { GlassFilter } from "./glass-filter";
+import { drawToastGlassMap, GlassFilter } from "./glass-filter";
 import { KindGlyph, TEXT_IN, textDelay, type GlyphKind } from "./kind-glyph";
 
 export function ToastCard({
@@ -39,13 +39,26 @@ export function ToastCard({
 }) {
   const filterId = `glass-${useId().replaceAll(/[^a-zA-Z0-9-]/g, "")}`;
   const ref = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState({ width: 0, height: 0 });
+  const [size, setSize] = useState<{
+    width: number;
+    height: number;
+    map: string | null;
+  }>({ width: 0, height: 0, map: null });
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () =>
-      setSize({ width: el.offsetWidth, height: el.offsetHeight });
+    let previous = { width: 0, height: 0 };
+    const measure = () => {
+      const measured = { width: el.offsetWidth, height: el.offsetHeight };
+      if (
+        measured.width === previous.width &&
+        measured.height === previous.height
+      )
+        return;
+      previous = measured;
+      setSize({ ...measured, map: drawToastGlassMap(measured) });
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -58,7 +71,12 @@ export function ToastCard({
       ref={ref}
       style={{ backdropFilter: `url(#${filterId})` }}
     >
-      <GlassFilter height={size.height} id={filterId} width={size.width} />
+      <GlassFilter
+        height={size.height}
+        id={filterId}
+        map={size.map}
+        width={size.width}
+      />
       {countdown ? <EdgeCountdown {...countdown} /> : null}
       <CardContent className="flex flex-col gap-3" key={phase}>
         <div className="flex items-center gap-3">
