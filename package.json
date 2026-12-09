@@ -13,7 +13,7 @@
     "date-fns": "^4.4.0",
     "lucide-react": "^1.61.0",
     "motion": "^14.6.0",
-    "next": "^16.4.3",
+    "next": "^16.4.6",
     "next-themes": "^0.4.6",
     "radix-ui": "^1.8.1",
     "react": "19.3.1",
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.13",
-    "@sarj/eslint-plugin": "19.69.0",
+    "@sarj/eslint-plugin": "19.72.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@types/braces": "3.0.5",
@@ -46,16 +46,16 @@
     "oxlint": "1.95.0",
     "oxlint-plugin-eslint": "1.95.0",
     "oxlint-plugin-react-doctor": "0.9.23",
+    "oxlint-tsgolint": "7.0.2009",
     "parse5": "8.1.1",
     "patch-package": "8.0.1",
     "playwright": "^1.64.1",
+    "stylelint": "18.1.0",
     "syncpack": "15.3.4",
     "tailwindcss": "^4.3.3",
     "tsrs": "7.1.0-beta.tsrs3",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "wrangler": "^4.152.0",
-    "stylelint": "18.1.0",
-    "oxlint-tsgolint": "7.0.2009"
+    "wrangler": "^4.152.0"
   },
   "scripts": {
     "dev": "next dev",
