@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 
+import { Spinner } from "@/components/ui/spinner";
 import type { ToastKind } from "@/lib/mockups/custom-toasts-data";
 import { cn } from "@/lib/utils";
 
@@ -20,18 +21,11 @@ const TONE: Partial<Record<GlyphKind, string>> = {
 export function KindGlyph({ kind }: { kind: GlyphKind }) {
   if (kind === "loading") {
     return (
-      <svg
+      <Spinner
         aria-hidden="true"
-        className="size-5 shrink-0 animate-spin text-muted-foreground motion-reduce:animate-none"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.8"
-        viewBox="0 0 24 24"
-      >
-        <circle className="opacity-20" cx="12" cy="12" r="10" />
-        <path d="M12 2a10 10 0 0 1 10 10" />
-      </svg>
+        className="size-5 shrink-0 text-muted-foreground motion-reduce:animate-none"
+        strokeWidth={1.8}
+      />
     );
   }
 
