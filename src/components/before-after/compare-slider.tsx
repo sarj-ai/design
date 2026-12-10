@@ -6,8 +6,8 @@ import * as React from "react";
 import { DragIcon } from "@/components/before-after/icons";
 import { Badge } from "@/components/ui/badge";
 
-const STEP = 5 as const;
-const MAX_HEIGHT = 720 as const;
+const STEP = 5;
+const MAX_HEIGHT = 720;
 
 interface CompareSliderProps {
   before: string;

@@ -7,7 +7,7 @@ export interface Week {
   changes: readonly Change[];
 }
 
-const DAY_MS = 86_400_000 as const;
+const DAY_MS = 86_400_000;
 
 const RANGE = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

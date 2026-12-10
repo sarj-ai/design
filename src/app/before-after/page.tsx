@@ -36,7 +36,7 @@ export default function BeforeAfterIndex() {
           <div className="grid gap-6 md:grid-cols-2">
             {WEEKS.map((week) => {
               const href = ["/before-after/", week.slug].join("");
-              const cover = week.changes[0];
+              const cover = week.changes.at(0);
               return (
                 <article
                   className="site-window window-enter relative flex flex-col"
