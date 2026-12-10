@@ -16,6 +16,7 @@ export const SITE_PLACES = [
   { href: "/", label: "Mockups" },
   { href: "/reels", label: "Reels showcase" },
   { href: "/skills", label: "Skills" },
+  { href: "/before-after", label: "Before / after" },
   { href: DOCS_ROOT, label: "Design system" },
   { href: "/changelog", label: "Changelog" },
 ];
